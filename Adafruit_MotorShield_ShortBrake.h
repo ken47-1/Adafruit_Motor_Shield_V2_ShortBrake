@@ -90,7 +90,7 @@ class Adafruit_StepperMotor {
     Use it to create DC and Stepper motor objects! */
 class Adafruit_MotorShield_ShortBrake {
  public:
-  Adafruit_MotorShield(uint8_t addr = 0x60);
+  Adafruit_MotorShield_ShortBrake(uint8_t addr = 0x60);
 
   bool begin(uint16_t freq = 1600, TwoWire* theWire = &Wire);
   Adafruit_DCMotor* getMotor(uint8_t n);

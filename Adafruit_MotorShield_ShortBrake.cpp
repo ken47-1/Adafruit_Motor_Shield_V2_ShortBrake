@@ -51,7 +51,7 @@ static uint8_t microstepcurve[] = {0,   25,  50,  74,  98,  120, 141, 162, 180,
     @param  addr Optional I2C address if you've changed it
 */
 /**************************************************************************/
-Adafruit_MotorShield_ShortBrake::Adafruit_MotorShield(uint8_t addr) {
+Adafruit_MotorShield_ShortBrake::Adafruit_MotorShield_ShortBrake(uint8_t addr) {
   _addr = addr;
 }
 
