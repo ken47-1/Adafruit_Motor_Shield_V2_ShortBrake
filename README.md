@@ -12,3 +12,28 @@ Adafruit invests time and resources providing this open source code, please supp
 Written by Limor Fried/Ladyada for Adafruit Industries.
 BSD license, check license.txt for more information.
 All text above must be included in any redistribution.
+
+---
+
+## Fork additions
+
+This fork extends the original Adafruit Motor Shield V2 library with **active short-braking support** for DC motors using the onboard TB6612FNG motor driver.
+
+The original library's motor release functionality remains available.
+
+## How to install
+
+### Arduino IDE
+1. Download repository as `.zip`
+2. In Arduino IDE, select **Sketch** → **Include Library** → **Add .ZIP Library...**
+3. Select the downloaded `.zip` file
+
+### PlatformIO
+1. Add the repository URL to `lib_deps` in `platformio.ini`:
+
+```ini
+lib_deps =
+    https://github.com/ken47-1/Adafruit_Motor_Shield_V2_Library.git
+```
+
+**NOTE:** This fork is a replacement for the original Adafruit Motor Shield V2 library. Do not install both libraries simultaneously, as they share the same header and class names.
