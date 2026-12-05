@@ -36,4 +36,4 @@ lib_deps =
     https://github.com/ken47-1/Adafruit_Motor_Shield_V2_Library.git
 ```
 
-**NOTE:** This fork is a replacement for the original Adafruit Motor Shield V2 library. Do not install both libraries simultaneously, as they share the same header and class names.
+**NOTE:** This fork uses a distinct library name and header, so it can be installed alongside the original Adafruit Motor Shield V2 library. Both libraries should not be included in the same sketch because their class names overlap.

@@ -1,5 +1,5 @@
 /*!
- * @file Adafruit_MotorShield.cpp
+ * @file Adafruit_MotorShield_ShortBrake.cpp
  *
  * @mainpage Adafruit FXOS8700 accel/mag sensor driver
  *
@@ -28,7 +28,7 @@
  *
  */
 
-#include "Adafruit_MotorShield.h"
+#include "Adafruit_MotorShield_ShortBrake.h"
 
 #include <Adafruit_MS_PWMServoDriver.h>
 
@@ -51,7 +51,7 @@ static uint8_t microstepcurve[] = {0,   25,  50,  74,  98,  120, 141, 162, 180,
     @param  addr Optional I2C address if you've changed it
 */
 /**************************************************************************/
-Adafruit_MotorShield::Adafruit_MotorShield(uint8_t addr) {
+Adafruit_MotorShield_ShortBrake::Adafruit_MotorShield(uint8_t addr) {
   _addr = addr;
 }
 
@@ -67,7 +67,7 @@ Adafruit_MotorShield::Adafruit_MotorShield(uint8_t addr) {
     @returns true if successful, false otherwise
 */
 /**************************************************************************/
-bool Adafruit_MotorShield::begin(uint16_t freq, TwoWire* theWire) {
+bool Adafruit_MotorShield_ShortBrake::begin(uint16_t freq, TwoWire* theWire) {
   // init PWM w/_freq
   _pwm = Adafruit_MS_PWMServoDriver(_addr);
   if (!_pwm.begin(theWire))
@@ -87,7 +87,7 @@ bool Adafruit_MotorShield::begin(uint16_t freq, TwoWire* theWire) {
    special 'all on' value
 */
 /**************************************************************************/
-void Adafruit_MotorShield::setPWM(uint8_t pin, uint16_t value) {
+void Adafruit_MotorShield_ShortBrake::setPWM(uint8_t pin, uint16_t value) {
   if (value > 4095) {
     _pwm.setPWM(pin, 4096, 0);
   } else
@@ -101,7 +101,7 @@ void Adafruit_MotorShield::setPWM(uint8_t pin, uint16_t value) {
     @param  value HIGH or LOW depending on the value you want!
 */
 /**************************************************************************/
-void Adafruit_MotorShield::setPin(uint8_t pin, boolean value) {
+void Adafruit_MotorShield_ShortBrake::setPin(uint8_t pin, boolean value) {
   if (value == LOW)
     _pwm.setPWM(pin, 0, 0);
   else
@@ -116,7 +116,7 @@ void Adafruit_MotorShield::setPin(uint8_t pin, boolean value) {
     @returns NULL if something went wrong, or a pointer to a Adafruit_DCMotor
 */
 /**************************************************************************/
-Adafruit_DCMotor* Adafruit_MotorShield::getMotor(uint8_t num) {
+Adafruit_DCMotor* Adafruit_MotorShield_ShortBrake::getMotor(uint8_t num) {
   if (num > 4)
     return NULL;
 
@@ -167,7 +167,7 @@ Adafruit_DCMotor* Adafruit_MotorShield::getMotor(uint8_t num) {
    Adafruit_StepperMotor
 */
 /**************************************************************************/
-Adafruit_StepperMotor* Adafruit_MotorShield::getStepper(uint16_t steps,
+Adafruit_StepperMotor* Adafruit_MotorShield_ShortBrake::getStepper(uint16_t steps,
                                                         uint8_t num) {
   if (num > 2)
     return NULL;
@@ -212,8 +212,8 @@ Adafruit_StepperMotor* Adafruit_MotorShield::getStepper(uint16_t steps,
 /**************************************************************************/
 /*!
     @brief  Create a DCMotor object, un-initialized!
-    You should never call this, instead have the {@link Adafruit_MotorShield}
-    give you a DCMotor object with {@link Adafruit_MotorShield.getMotor}
+    You should never call this, instead have the {@link Adafruit_MotorShield_ShortBrake}
+    give you a DCMotor object with {@link Adafruit_MotorShield_ShortBrake.getMotor}
 */
 /**************************************************************************/
 Adafruit_DCMotor::Adafruit_DCMotor(void) {
@@ -294,8 +294,8 @@ void Adafruit_DCMotor::fullOff() {
 /**************************************************************************/
 /*!
     @brief  Create a StepperMotor object, un-initialized!
-    You should never call this, instead have the {@link Adafruit_MotorShield}
-    give you a StepperMotor object with {@link Adafruit_MotorShield.getStepper}
+    You should never call this, instead have the {@link Adafruit_MotorShield_ShortBrake}
+    give you a StepperMotor object with {@link Adafruit_MotorShield_ShortBrake.getStepper}
 */
 /**************************************************************************/
 Adafruit_StepperMotor::Adafruit_StepperMotor(void) {

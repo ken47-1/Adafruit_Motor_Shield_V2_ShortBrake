@@ -14,8 +14,8 @@
  All text above must be included in any redistribution.
  ******************************************************************/
 
-#ifndef _Adafruit_MotorShield_h_
-#define _Adafruit_MotorShield_h_
+#ifndef _Adafruit_MotorShield_ShortBrake_h_
+#define _Adafruit_MotorShield_ShortBrake_h_
 
 #include <inttypes.h>
 
@@ -44,13 +44,13 @@
 #define INTERLEAVE 3
 #define MICROSTEP 4
 
-class Adafruit_MotorShield;
+class Adafruit_MotorShield_ShortBrake;
 
 /** Object that controls and keeps state for a single DC motor */
 class Adafruit_DCMotor {
  public:
   Adafruit_DCMotor(void);
-  friend class Adafruit_MotorShield; ///< Let MotorShield create DCMotors
+  friend class Adafruit_MotorShield_ShortBrake; ///< Let MotorShield create DCMotors
   void run(uint8_t);
   void setSpeed(uint8_t);
   void setSpeedFine(uint16_t speed);
@@ -59,7 +59,7 @@ class Adafruit_DCMotor {
 
  private:
   uint8_t PWMpin, IN1pin, IN2pin;
-  Adafruit_MotorShield* MC;
+  Adafruit_MotorShield_ShortBrake* MC;
   uint8_t motornum;
 };
 
@@ -73,7 +73,7 @@ class Adafruit_StepperMotor {
   uint8_t onestep(uint8_t dir, uint8_t style);
   void release(void);
 
-  friend class Adafruit_MotorShield; ///< Let MotorShield create StepperMotors
+  friend class Adafruit_MotorShield_ShortBrake; ///< Let MotorShield create StepperMotors
 
  private:
   uint32_t usperstep;
@@ -82,13 +82,13 @@ class Adafruit_StepperMotor {
   uint8_t PWMBpin, BIN1pin, BIN2pin;
   uint16_t revsteps; // # steps per revolution
   uint8_t currentstep;
-  Adafruit_MotorShield* MC;
+  Adafruit_MotorShield_ShortBrake* MC;
   uint8_t steppernum;
 };
 
 /** Object that controls and keeps state for the whole motor shield.
     Use it to create DC and Stepper motor objects! */
-class Adafruit_MotorShield {
+class Adafruit_MotorShield_ShortBrake {
  public:
   Adafruit_MotorShield(uint8_t addr = 0x60);
 
