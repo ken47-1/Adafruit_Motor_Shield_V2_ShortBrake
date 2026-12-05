@@ -225,7 +225,7 @@ Adafruit_DCMotor::Adafruit_DCMotor(void) {
 /**************************************************************************/
 /*!
     @brief  Control the DC Motor direction and action
-    @param  cmd The action to perform, can be FORWARD, BACKWARD or RELEASE
+    @param  cmd The action to perform, can be FORWARD, BACKWARD, RELEASE or BRAKE
 */
 /**************************************************************************/
 void Adafruit_DCMotor::run(uint8_t cmd) {
@@ -241,6 +241,10 @@ void Adafruit_DCMotor::run(uint8_t cmd) {
     case RELEASE:
       MC->setPin(IN1pin, LOW);
       MC->setPin(IN2pin, LOW);
+      break;
+    case BRAKE:
+      MC->setPin(IN1pin, HIGH);
+      MC->setPin(IN2pin, HIGH);
       break;
   }
 }
